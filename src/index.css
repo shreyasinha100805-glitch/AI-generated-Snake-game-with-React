@@ -1,0 +1,137 @@
+@import url('https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Silkscreen", "JetBrains Mono", monospace;
+  --font-mono: "JetBrains Mono", monospace;
+  
+  --color-neon-purple: #bc13fe;
+  --color-neon-pink: #ff00ff;
+  --color-neon-cyan: #00ffff;
+  --color-neon-green: #39ff14;
+
+  --animate-glitch: glitch 0.3s cubic-bezier(.25, .46, .45, .94) both infinite;
+  --animate-scanline: scanline 8s linear infinite;
+  --animate-flicker: flicker 0.1s infinite;
+  --animate-spin-slow: spin-slow 8s linear infinite;
+
+  @keyframes glitch {
+    0% { transform: translate(0); }
+    20% { transform: translate(-3px, 3px); }
+    40% { transform: translate(-3px, -3px); }
+    60% { transform: translate(3px, 3px); }
+    80% { transform: translate(3px, -3px); }
+    100% { transform: translate(0); }
+  }
+
+  @keyframes scanline {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100%); }
+  }
+
+  @keyframes flicker {
+    0% { opacity: 0.97; }
+    5% { opacity: 0.95; }
+    10% { opacity: 0.9; }
+    15% { opacity: 0.95; }
+    20% { opacity: 0.98; }
+    25% { opacity: 0.95; }
+    30% { opacity: 0.9; }
+    35% { opacity: 0.98; }
+    40% { opacity: 0.95; }
+    45% { opacity: 0.98; }
+    50% { opacity: 0.9; }
+    55% { opacity: 0.98; }
+    60% { opacity: 0.95; }
+    65% { opacity: 0.98; }
+    70% { opacity: 0.9; }
+    75% { opacity: 0.98; }
+    80% { opacity: 0.95; }
+    85% { opacity: 0.98; }
+    90% { opacity: 0.9; }
+    95% { opacity: 0.98; }
+    100% { opacity: 0.95; }
+  }
+
+  @keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-[#000000] text-neon-cyan overflow-hidden selection:bg-neon-pink selection:text-black;
+    position: relative;
+    cursor: crosshair;
+  }
+
+  body::after {
+    content: " ";
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    z-index: 9999;
+    background-size: 100% 2px, 3px 100%;
+    pointer-events: none;
+  }
+
+  .scanline {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100px;
+    background: linear-gradient(0deg, rgba(0, 0, 0, 0) 0%, rgba(0, 255, 255, 0.05) 50%, rgba(0, 0, 0, 0) 100%);
+    opacity: 0.1;
+    z-index: 10000;
+    pointer-events: none;
+    animation: scanline 6s linear infinite;
+  }
+
+  .glow-cyan {
+    text-shadow: 2px 0 #ff00ff, -2px 0 #00ffff;
+  }
+
+  .icon-glow-cyan {
+    filter: drop-shadow(2px 0 #ff00ff) drop-shadow(-2px 0 #00ffff);
+  }
+
+  .icon-glow-purple {
+    filter: drop-shadow(2px 0 #bc13fe) drop-shadow(-2px 0 #00ffff);
+  }
+
+  .icon-glow-pink {
+    filter: drop-shadow(2px 0 #ff00ff) drop-shadow(-2px 0 #00ffff);
+  }
+
+  .brutalist-border {
+    border: 4px solid #00ffff;
+    box-shadow: 6px 6px 0px #ff00ff;
+  }
+}
+
+@layer components {
+  .glitch-panel {
+    @apply bg-black border-2 border-neon-cyan relative overflow-hidden p-1;
+    box-shadow: 4px 4px 0px #ff00ff;
+  }
+  
+  .glitch-text {
+    @apply relative inline-block;
+  }
+  
+  .glitch-text:hover {
+    animation: glitch 0.3s cubic-bezier(.25, .46, .45, .94) both infinite;
+    color: #ff00ff;
+  }
+
+  /* Legacy aliases for compatibility */
+  .glass-panel { @apply bg-black border-2 border-neon-cyan relative overflow-hidden p-1; box-shadow: 4px 4px 0px #ff00ff; }
+  .neon-border-purple { @apply border-neon-purple shadow-none; box-shadow: 4px 4px 0px #00ffff; }
+  .neon-border-cyan { @apply border-neon-cyan shadow-none; box-shadow: 4px 4px 0px #ff00ff; }
+}
